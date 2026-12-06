@@ -5,8 +5,6 @@
 > An Arduino-based DC fan controller combining temperature-driven operation,
 > manual speed selection, and tachometer feedback.
 
-![System block diagram](docs/system-overview.svg)
-
 ## Abstract
 
 This project is an embedded controller for a DC fan. It offers two operating
@@ -61,8 +59,6 @@ Design and implement a microcontroller-based fan controller that can:
 The controller is organized around an Arduino microcontroller. The DHT11 and
 buttons provide inputs; the tachometer provides feedback; the motor driver
 controls the fan; and the LCD and Serial port report system state.
-
-![Control-loop flow](docs/control-flow.svg)
 
 ### Main components
 
@@ -316,14 +312,3 @@ included diagrams, wiring table, algorithm description, and evaluation plan
 provide a basis for a project demonstration or a fuller lab report. Claims
 about speed accuracy, thermal response, and stability should be based on
 measurements from the completed hardware.
-
-## Repository contents
-
-```text
-.
-├── thermofan-pid.ino
-├── README.md
-└── docs/
-    ├── control-flow.svg
-    └── system-overview.svg
-```

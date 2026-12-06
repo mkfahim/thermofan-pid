@@ -56,6 +56,12 @@ Design and implement a microcontroller-based fan controller that can:
 
 ## 2. System overview
 
+<p align="center">
+  <img src="docs/system-overview.svg" alt="Closed-loop system architecture of the temperature-controlled fan" width="900">
+  <br>
+  <sub><b>Figure 1.</b> <i>Closed-loop system architecture of the temperature-controlled fan controller.</i></sub>
+</p>
+
 The controller is organized around an Arduino microcontroller. The DHT11 and
 buttons provide inputs; the tachometer provides feedback; the motor driver
 controls the fan; and the LCD and Serial port report system state.

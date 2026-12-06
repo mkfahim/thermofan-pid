@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 1400 990" width="1400" height="990"
+     font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" fill="#111111">
+  <title>Thermofan PID electrical wiring schematic</title>
+  <desc>Pin-level schematic for an Arduino Uno or Nano, five active-low buttons, DHT11, I2C LCD, L298N motor driver, tachometer-equipped fan, and separate motor supply.</desc>
+
+  <rect width="1400" height="1140" fill="#ffffff"/>
+  <!-- Functional group boundaries -->
+  <g fill="#fafafa" stroke="#777777" stroke-width="1.5" stroke-dasharray="6 4">
+    <rect x="420" y="320" width="340" height="300" rx="8"/>
+    <rect x="420" y="650" width="330" height="125" rx="8"/>
+    <rect x="420" y="795" width="330" height="160" rx="8"/>
+    <rect x="880" y="115" width="475" height="465" rx="8"/>
+  </g>
+  <g font-size="13" font-weight="700">
+    <text x="590" y="343" text-anchor="middle">(b) Operator interface</text>
+    <text x="585" y="674" text-anchor="middle">(c) Temperature sensing</text>
+    <text x="585" y="819" text-anchor="middle">(d) Display</text>
+    <text x="1340" y="108" text-anchor="end">(e) Actuation</text>
+  </g>
+
+  <!-- Control-unit outline -->
+  <text x="45" y="84" font-size="13" font-weight="700">(a) Control unit</text>
+  <rect x="45" y="95" width="245" height="790" rx="5" fill="#f3f3f3" stroke="#222222" stroke-width="1.7"/>
+  <text x="63" y="124" font-size="16" font-weight="700">U1 Arduino Uno / Nano</text>
+  <text x="63" y="144" font-size="11" fill="#555555">ATmega328P</text>
+
+  <!-- Electrical connections -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tachometer feedback -->
+    <path d="M290 170 H1150" stroke="#1f4e79" stroke-width="2" stroke-dasharray="10 3 2 3"/>
+    <!-- Driver controls -->
+    <path d="M290 230 H785 V245 H905" stroke="#1f4e79" stroke-width="2"/>
+    <path d="M290 270 H800 V285 H905" stroke="#1f4e79" stroke-width="2"/>
+    <path d="M290 310 H815 V325 H905" stroke="#1f4e79" stroke-width="2"/>
+    <!-- Push buttons -->
+    <path d="M290 375 H340 V385 H460" stroke="#222222" stroke-width="1.7"/>
+    <path d="M290 415 H355 V435 H460" stroke="#222222" stroke-width="1.7"/>
+    <path d="M290 455 H370 V485 H460" stroke="#222222" stroke-width="1.7"/>
+    <path d="M290 495 H385 V535 H460" stroke="#222222" stroke-width="1.7"/>
+    <path d="M290 535 H400 V585 H460" stroke="#222222" stroke-width="1.7"/>
+    <!-- DHT11 data -->
+    <path d="M290 610 H390 V680 H580 V700" stroke="#222222" stroke-width="1.7"/>
+    <!-- I2C bus -->
+    <path d="M290 690 H365 V880 H500" stroke="#222222" stroke-width="1.7" stroke-dasharray="6 4"/>
+    <path d="M290 730 H385 V900 H500" stroke="#222222" stroke-width="1.7" stroke-dasharray="6 4"/>
+    <!-- Motor driver outputs -->
+    <path d="M1120 275 H1150" stroke="#111111" stroke-width="4"/>
+    <path d="M1120 315 H1150" stroke="#111111" stroke-width="4"/>
+    <!-- Motor supply and shared ground -->
+    <path d="M970 425 V465" stroke="#c0392b" stroke-width="2.2"/>
+    <path d="M1065 425 V465" stroke="#222222" stroke-width="2"/>
+    <path d="M1065 445 H1140" stroke="#222222" stroke-width="1.7"/>
+  </g>
+
+  <!-- Arduino pin labels and terminals -->
+  <g font-size="12">
+    <g fill="#555555">
+      <text x="63" y="174">Tach input</text>
+      <text x="63" y="234">PWM to ENA</text>
+      <text x="63" y="274">Direction IN1</text>
+      <text x="63" y="314">Direction IN2</text>
+      <text x="63" y="379">Button: direction</text>
+      <text x="63" y="419">Button: up</text>
+      <text x="63" y="459">Button: down</text>
+      <text x="63" y="499">Button: mode</text>
+      <text x="63" y="539">Button: power</text>
+      <text x="63" y="614">DHT11 data</text>
+      <text x="63" y="694">I²C data</text>
+      <text x="63" y="734">I²C clock</text>
+      <text x="63" y="794">Supply out</text>
+      <text x="63" y="839">Common ground</text>
+    </g>
+    <g font-weight="700" text-anchor="end">
+      <text x="270" y="174">D2</text>
+      <text x="270" y="234">D9</text>
+      <text x="270" y="274">D10</text>
+      <text x="270" y="314">D11</text>
+      <text x="270" y="379">D3</text>
+      <text x="270" y="419">D4</text>
+      <text x="270" y="459">D5</text>
+      <text x="270" y="499">D6</text>
+      <text x="270" y="539">D7</text>
+      <text x="270" y="614">D8</text>
+      <text x="270" y="694">A4</text>
+      <text x="270" y="734">A5</text>
+      <text x="270" y="794">5V</text>
+      <text x="270" y="839">GND</text>
+    </g>
+  </g>
+  <g fill="#ffffff" stroke="#222222" stroke-width="1.3">
+    <circle cx="290" cy="170" r="3.5"/><circle cx="290" cy="230" r="3.5"/>
+    <circle cx="290" cy="270" r="3.5"/><circle cx="290" cy="310" r="3.5"/>
+    <circle cx="290" cy="375" r="3.5"/><circle cx="290" cy="415" r="3.5"/>
+    <circle cx="290" cy="455" r="3.5"/><circle cx="290" cy="495" r="3.5"/>
+    <circle cx="290" cy="535" r="3.5"/><circle cx="290" cy="610" r="3.5"/>
+    <circle cx="290" cy="690" r="3.5"/><circle cx="290" cy="730" r="3.5"/>
+    <circle cx="290" cy="790" r="3.5"/><circle cx="290" cy="835" r="3.5"/>
+  </g>
+  <g fill="none" stroke="#c0392b" stroke-width="1.8">
+    <path d="M290 790 H310 V780"/>
+    <path d="M302 780 H318"/>
+    <path d="M306 785 H314"/>
+  </g>
+  <g fill="none" stroke="#222222" stroke-width="1.5">
+    <path d="M290 835 H310 V844"/>
+    <path d="M302 844 H318 M305 849 H315 M308 854 H312"/>
+  </g>
+  <text x="324" y="784" font-size="11" fill="#c0392b">+5 V</text>
+  <text x="324" y="850" font-size="11">GND</text>
+
+  <!-- Five active-low push buttons -->
+  <g fill="#ffffff" stroke="#222222" stroke-width="1.4">
+    <circle cx="460" cy="385" r="3.5"/><circle cx="505" cy="385" r="3.5"/>
+    <circle cx="460" cy="435" r="3.5"/><circle cx="505" cy="435" r="3.5"/>
+    <circle cx="460" cy="485" r="3.5"/><circle cx="505" cy="485" r="3.5"/>
+    <circle cx="460" cy="535" r="3.5"/><circle cx="505" cy="535" r="3.5"/>
+    <circle cx="460" cy="585" r="3.5"/><circle cx="505" cy="585" r="3.5"/>
+  </g>
+  <g fill="none" stroke="#222222" stroke-width="1.5" stroke-linecap="round">
+    <path d="M460 385 H475 M475 385 L496 377 M505 385 H520"/>
+    <path d="M460 435 H475 M475 435 L496 427 M505 435 H520"/>
+    <path d="M460 485 H475 M475 485 L496 477 M505 485 H520"/>
+    <path d="M460 535 H475 M475 535 L496 527 M505 535 H520"/>
+    <path d="M460 585 H475 M475 585 L496 577 M505 585 H520"/>
+    <path d="M520 385 H536 V393 M526 393 H546 M529 398 H543 M532 403 H540"/>
+    <path d="M520 435 H536 V443 M526 443 H546 M529 448 H543 M532 453 H540"/>
+    <path d="M520 485 H536 V493 M526 493 H546 M529 498 H543 M532 503 H540"/>
+    <path d="M520 535 H536 V543 M526 543 H546 M529 548 H543 M532 553 H540"/>
+    <path d="M520 585 H536 V593 M526 593 H546 M529 598 H543 M532 603 H540"/>
+  </g>
+  <g font-size="12">
+    <text x="570" y="390"><tspan font-weight="700">SW1</tspan> Direction</text>
+    <text x="570" y="440"><tspan font-weight="700">SW2</tspan> Up</text>
+    <text x="570" y="490"><tspan font-weight="700">SW3</tspan> Down</text>
+    <text x="570" y="540"><tspan font-weight="700">SW4</tspan> Mode</text>
+    <text x="570" y="590"><tspan font-weight="700">SW5</tspan> Power</text>
+  </g>
+  <!-- DHT11 module and connections -->
+  <rect x="500" y="695" width="180" height="65" rx="3" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+  <text x="610" y="739" text-anchor="middle" font-size="14" font-weight="700">U2 · DHT11</text>
+  <circle cx="580" cy="700" r="3.5" fill="#ffffff" stroke="#222222" stroke-width="1.3"/>
+  <circle cx="500" cy="715" r="3.5" fill="#ffffff" stroke="#222222" stroke-width="1.3"/>
+  <circle cx="500" cy="750" r="3.5" fill="#ffffff" stroke="#222222" stroke-width="1.3"/>
+  <text x="590" y="714" font-size="10">DATA</text>
+  <text x="512" y="719" font-size="10">VCC</text>
+  <text x="512" y="754" font-size="10">GND</text>
+  <path d="M580 694 V700" stroke="#222222" stroke-width="1.5"/>
+  <path d="M500 715 H485 V702 M477 702 H493 M480 697 H490 M483 692 H487"
+        fill="none" stroke="#c0392b" stroke-width="1.5"/>
+  <path d="M500 750 H480 V765 M472 765 H488 M475 770 H485 M478 775 H482"
+        fill="none" stroke="#222222" stroke-width="1.4"/>
+  <text x="450" y="704" font-size="10" fill="#c0392b">+5V</text>
+
+  <!-- I2C LCD module and connections -->
+  <rect x="500" y="840" width="180" height="95" rx="3" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+  <text x="590" y="852" text-anchor="middle" font-size="13" font-weight="700">U3 · I²C LCD</text>
+  <rect x="565" y="862" width="100" height="48" fill="#ffffff" stroke="#777777" stroke-width="1.2"/>
+  <text x="615" y="884" text-anchor="middle" font-size="12" font-weight="700">16 × 2</text>
+  <text x="615" y="900" text-anchor="middle" font-size="9" fill="#555555">address 0x27</text>
+  <g fill="#ffffff" stroke="#222222" stroke-width="1.3">
+    <circle cx="500" cy="860" r="3.5"/><circle cx="500" cy="880" r="3.5"/>
+    <circle cx="500" cy="900" r="3.5"/><circle cx="500" cy="925" r="3.5"/>
+  </g>
+  <g font-size="10">
+    <text x="512" y="864">VCC</text><text x="512" y="884">SDA</text>
+    <text x="512" y="904">SCL</text><text x="512" y="929">GND</text>
+  </g>
+  <path d="M500 860 H485 V847 M477 847 H493 M480 842 H490 M483 837 H487"
+        fill="none" stroke="#c0392b" stroke-width="1.5"/>
+  <path d="M500 925 H480 V940 M472 940 H488 M475 945 H485 M478 950 H482"
+        fill="none" stroke="#222222" stroke-width="1.4"/>
+  <text x="450" y="849" font-size="10" fill="#c0392b">+5V</text>
+
+  <!-- L298N motor driver -->
+  <rect x="905" y="205" width="215" height="220" rx="3" fill="#f3f3f3" stroke="#222222" stroke-width="1.6"/>
+  <text x="1012" y="229" text-anchor="middle" font-size="14" font-weight="700">U4 · L298N</text>
+  <text x="1012" y="363" text-anchor="middle" font-size="11" fill="#555555">dual H-bridge</text>
+  <text x="1012" y="388" text-anchor="middle" font-size="10" fill="#555555">Logic 5V: follow module jumper / supply instructions</text>
+  <g font-size="10">
+    <text x="920" y="249">ENA</text><text x="920" y="289">IN1</text><text x="920" y="329">IN2</text>
+    <text x="1105" y="279" text-anchor="end">OUT1</text>
+    <text x="1105" y="319" text-anchor="end">OUT2</text>
+    <text x="970" y="417" text-anchor="middle">VS</text>
+    <text x="1065" y="417" text-anchor="middle">GND</text>
+  </g>
+  <g fill="#ffffff" stroke="#222222" stroke-width="1.3">
+    <circle cx="905" cy="245" r="3.5"/><circle cx="905" cy="285" r="3.5"/>
+    <circle cx="905" cy="325" r="3.5"/><circle cx="1120" cy="275" r="3.5"/>
+    <circle cx="1120" cy="315" r="3.5"/><circle cx="970" cy="425" r="3.5"/>
+    <circle cx="1065" cy="425" r="3.5"/>
+  </g>
+
+  <!-- Fan and separate motor supply -->
+  <rect x="1150" y="155" width="175" height="190" rx="3" fill="#f3f3f3" stroke="#222222" stroke-width="1.6"/>
+  <text x="1237" y="178" text-anchor="middle" font-size="14" font-weight="700">M1 Fan</text>
+  <circle cx="1237" cy="230" r="29" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+  <text x="1237" y="237" text-anchor="middle" font-size="19" font-weight="700">M</text>
+  <text x="1163" y="279" font-size="10">Lead A</text>
+  <text x="1163" y="319" font-size="10">Lead B</text>
+  <text x="1237" y="337" text-anchor="middle" font-size="9" fill="#555555">motor + tach output</text>
+  <circle cx="1150" cy="170" r="3.5" fill="#ffffff" stroke="#222222" stroke-width="1.3"/>
+  <text x="1162" y="174" font-size="10">TACH</text>
+
+  <rect x="920" y="465" width="190" height="75" rx="3" fill="#f3f3f3" stroke="#222222" stroke-width="1.5"/>
+  <text x="1015" y="494" text-anchor="middle" font-size="13" font-weight="700">PS1 · Motor supply</text>
+  <text x="1015" y="515" text-anchor="middle" font-size="10" fill="#555555">voltage / current rated for fan</text>
+  <circle cx="970" cy="465" r="3.5" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+  <circle cx="1065" cy="465" r="3.5" fill="#ffffff" stroke="#222222" stroke-width="1.3"/>
+  <text x="970" y="483" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b">+</text>
+  <text x="1065" y="483" text-anchor="middle" font-size="12" font-weight="700">−</text>
+  <circle cx="1065" cy="445" r="3.5" fill="#222222"/>
+  <path d="M1140 445 V452 M1132 452 H1148 M1135 457 H1145 M1138 462 H1142"
+        fill="none" stroke="#222222" stroke-width="1.4"/>
+  <text x="1155" y="453" font-size="10" fill="#555555">to common GND</text>
+
+  <!-- Legend -->
+  <rect x="45" y="975" width="1310" height="75" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+  <text x="60" y="996" font-size="12" font-weight="700">Legend</text>
+  <g fill="none" stroke-width="2">
+    <path d="M75 1015 H115" stroke="#222222"/>
+    <path d="M365 1015 H405" stroke="#1f4e79"/>
+    <path d="M670 1015 H710" stroke="#1f4e79" stroke-dasharray="10 3 2 3"/>
+    <path d="M950 1015 H990" stroke="#222222" stroke-dasharray="6 4"/>
+    <path d="M75 1037 H115" stroke="#c0392b"/>
+    <path d="M365 1037 H405" stroke="#111111" stroke-width="4"/>
+  </g>
+  <g font-size="11">
+    <text x="125" y="1019">Digital I/O (buttons, DHT11 data)</text>
+    <text x="415" y="1019">Driver control (PWM, IN1, IN2)</text>
+    <text x="720" y="1019">Tachometer feedback</text>
+    <text x="1000" y="1019">I²C bus (SDA, SCL)</text>
+    <text x="125" y="1041">Logic +5V</text>
+    <text x="415" y="1041">Motor drive output</text>
+    <path d="M690 1036 V1041 M682 1041 H698 M685 1045 H695 M688 1049 H692"
+          fill="none" stroke="#222222" stroke-width="1.3"/>
+    <text x="710" y="1041">Shared GND</text>
+    <circle cx="950" cy="1037" r="3" fill="#ffffff" stroke="#222222" stroke-width="1.2"/>
+    <circle cx="970" cy="1037" r="3" fill="#222222"/>
+    <text x="990" y="1041">Terminal / junction</text>
+  </g>
+
+</svg>

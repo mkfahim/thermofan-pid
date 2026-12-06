@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" width="1000" height="580"
+     font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="14" fill="#111111">
+  <title>Temperature-controlled fan: closed-loop system architecture</title>
+  <desc>Block diagram of a dual-mode (AUTO/MANUAL) PID fan controller. A DHT11 temperature is mapped to a target RPM (AUTO) or the target is stepped by push buttons (MANUAL). A mode multiplexer selects the target, which is compared with the RPM measured from a tachometer. A PID controller and duty limiter drive an H-bridge and the DC fan. A state handler manages power, mode and direction, and a status block drives an LCD and a serial monitor.</desc>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#222222"/>
+    </marker>
+    <marker id="ah-fb" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#1f4e79"/>
+    </marker>
+    <marker id="ah-gr" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#6b6b6b"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="580" fill="#ffffff"/>
+
+  <!-- ===================== Column headers ===================== -->
+  <g font-style="italic" fill="#444444" text-anchor="middle">
+    <text x="85" y="76">Sensing &amp; input</text>
+    <text x="917" y="76">Actuation &amp; plant</text>
+  </g>
+
+  <!-- ===================== Microcontroller boundary ===================== -->
+  <rect x="205" y="40" width="575" height="435" rx="10" fill="#fafafa" stroke="#555555" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="219" y="64" font-size="15" font-weight="700">Arduino Uno / Nano (ATmega328P)</text>
+  <text x="766" y="464" text-anchor="end" font-style="italic" fill="#444444">Control period: 3 s</text>
+
+  <!-- ===================== Connections (drawn first, under boxes) ===================== -->
+  <g fill="none" stroke="#222222" stroke-width="1.5" marker-end="url(#ah)">
+    <!-- inputs -->
+    <path d="M155 125 H218"/>
+    <path d="M155 225 H218"/>
+    <path d="M155 330 H300"/>
+    <!-- into MUX -->
+    <path d="M330 125 H360"/>
+    <path d="M330 225 H360"/>
+    <path d="M380 300 V234"/>
+    <!-- forward path -->
+    <path d="M400 175 H476"/>
+    <path d="M504 175 H535"/>
+    <path d="M640 175 H675"/>
+    <path d="M765 175 H850"/>
+    <!-- driver -> fan -->
+    <path d="M917 220 V270"/>
+    <!-- direction (with line hop over feedback) -->
+    <path d="M460 330 H478 a12 12 0 0 1 24 0 H800 V205 H850"/>
+    <!-- outputs -->
+    <path d="M310 455 V505"/>
+    <path d="M450 455 V505"/>
+  </g>
+
+  <!-- internal status -->
+  <path d="M380 360 V395" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah-gr)"/>
+
+  <!-- mechanical coupling -->
+  <path d="M917 340 V385" fill="none" stroke="#444444" stroke-width="1.5" stroke-dasharray="10 4 2 4"/>
+
+  <!-- feedback loop -->
+  <g fill="none" stroke="#1f4e79" stroke-width="2" marker-end="url(#ah-fb)">
+    <path d="M850 415 H740"/>
+    <path d="M610 415 H490 V189"/>
+  </g>
+
+  <!-- ===================== External hardware (white) ===================== -->
+  <g fill="#ffffff" stroke="#222222" stroke-width="1.5">
+    <rect x="15" y="95" width="140" height="60" rx="6"/>
+    <rect x="15" y="195" width="140" height="60" rx="6"/>
+    <rect x="15" y="300" width="140" height="60" rx="6"/>
+    <rect x="850" y="140" width="135" height="80" rx="6"/>
+    <rect x="850" y="270" width="135" height="70" rx="6"/>
+    <rect x="850" y="385" width="135" height="60" rx="6"/>
+    <rect x="250" y="505" width="120" height="50" rx="6"/>
+    <rect x="390" y="505" width="120" height="50" rx="6"/>
+  </g>
+
+  <!-- ===================== Firmware blocks (light grey) ===================== -->
+  <g fill="#eeeeee" stroke="#222222" stroke-width="1.5">
+    <rect x="218" y="95" width="112" height="60" rx="6"/>
+    <rect x="218" y="195" width="112" height="60" rx="6"/>
+    <polygon points="360,105 400,128 400,222 360,245"/>
+    <rect x="535" y="140" width="105" height="70" rx="6"/>
+    <rect x="675" y="140" width="90" height="70" rx="6"/>
+    <rect x="300" y="300" width="160" height="60" rx="6"/>
+    <rect x="610" y="385" width="130" height="60" rx="6"/>
+    <rect x="290" y="395" width="180" height="60" rx="6"/>
+  </g>
+  <circle cx="490" cy="175" r="14" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+
+  <!-- ===================== Block text ===================== -->
+  <g text-anchor="middle">
+    <!-- inputs -->
+    <text x="85" y="122" font-size="15" font-weight="700">DHT11</text>
+    <text x="85" y="140">temperature</text>
+
+    <text x="85" y="222" font-size="15" font-weight="700">Push buttons</text>
+    <text x="85" y="240">Up · Down</text>
+
+    <text x="85" y="327" font-size="15" font-weight="700">Push buttons</text>
+    <text x="85" y="345">Mode · Dir · Power</text>
+
+    <!-- firmware -->
+    <text x="274" y="122" font-size="15" font-weight="700">Temp.–RPM</text>
+    <text x="274" y="140">look-up (AUTO)</text>
+
+    <text x="274" y="222" font-size="15" font-weight="700">Manual step</text>
+    <text x="274" y="240">±100 RPM</text>
+
+    <text x="490" y="181" font-size="17">Σ</text>
+
+    <text x="587" y="170" font-size="16" font-weight="700">PID</text>
+    <text x="587" y="190">(K<tspan dy="4" font-size="12">p</tspan><tspan dy="-4">, K</tspan><tspan dy="4" font-size="12">i</tspan><tspan dy="-4">, K</tspan><tspan dy="4" font-size="12">d</tspan><tspan dy="-4">)</tspan></text>
+
+    <text x="720" y="169" font-size="15" font-weight="700">Duty limit</text>
+    <text x="720" y="189">0 or 50–255</text>
+
+    <text x="380" y="327" font-size="15" font-weight="700">State handler</text>
+    <text x="380" y="345">Power · Mode · Dir</text>
+
+    <text x="675" y="412" font-size="15" font-weight="700">RPM estimator</text>
+    <text x="675" y="430">3 s window</text>
+
+    <text x="380" y="422" font-size="15" font-weight="700">Status output</text>
+    <text x="380" y="440">LCD / Serial driver</text>
+
+    <!-- plant -->
+    <text x="917.5" y="177" font-size="15" font-weight="700">H-bridge</text>
+    <text x="917.5" y="195">motor driver</text>
+
+    <text x="917.5" y="302" font-size="15" font-weight="700">DC fan</text>
+    <text x="917.5" y="320">motor</text>
+
+    <text x="917.5" y="412" font-size="15" font-weight="700">Tachometer</text>
+    <text x="917.5" y="430">(1 pulse/rev)</text>
+
+    <!-- outputs -->
+    <text x="310" y="527" font-size="15" font-weight="700">LCD 16×2</text>
+    <text x="310" y="545">I²C module</text>
+
+    <text x="450" y="527" font-size="15" font-weight="700">Serial</text>
+    <text x="450" y="545">monitor (PC)</text>
+  </g>
+
+  <!-- ===================== Signal labels ===================== -->
+  <g text-anchor="middle">
+    <text x="186" y="117">D8</text>
+    <text x="181" y="217">D4/D5</text>
+    <text x="252" y="322">D3, D6, D7</text>
+
+    <text x="438" y="193">target</text>
+    <text x="438" y="208">RPM</text>
+    <text x="466" y="167" text-anchor="start">+</text>
+    <text x="498" y="208" text-anchor="start">−</text>
+
+    <text x="519" y="168" font-style="italic">e</text>
+    <text x="657" y="168" font-style="italic">u</text>
+
+    <text x="815" y="167">PWM, D9</text>
+    <text x="640" y="322">direction (D10, D11)</text>
+
+    <text x="550" y="407" fill="#1f4e79">measured RPM</text>
+    <text x="815" y="389" fill="#1f4e79">pulses</text>
+    <text x="815" y="406" fill="#1f4e79">D2 (INT0)</text>
+  </g>
+  <text x="388" y="272">mode</text>
+  <text x="388" y="382" fill="#6b6b6b">status</text>
+  <text x="926" y="367">shaft</text>
+  <text x="302" y="492" text-anchor="end">I²C (A4/A5)</text>
+  <text x="458" y="492">UART, 9600 baud</text>
+
+  <!-- ===================== Legend ===================== -->
+  <g stroke-width="1.5" fill="none">
+    <path d="M640 500 H685" stroke="#222222" marker-end="url(#ah)"/>
+    <path d="M640 520 H685" stroke="#1f4e79" stroke-width="2" marker-end="url(#ah-fb)"/>
+    <path d="M640 540 H685" stroke="#6b6b6b" stroke-dasharray="5 4" marker-end="url(#ah-gr)"/>
+    <path d="M640 560 H685" stroke="#444444" stroke-dasharray="10 4 2 4"/>
+  </g>
+  <g fill="#111111">
+    <text x="695" y="505">Electrical signal</text>
+    <text x="695" y="525">Feedback path (measured RPM)</text>
+    <text x="695" y="545">Internal status / data</text>
+    <text x="695" y="565">Mechanical coupling</text>
+  </g>
+</svg>

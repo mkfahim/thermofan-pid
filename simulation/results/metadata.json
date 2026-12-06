@@ -1,0 +1,42 @@
+{
+  "data_kind": "illustrative mathematical simulation; not measured hardware data",
+  "plant_model": "first-order speed response to PWM; no current, load, or thermal model",
+  "max_fan_speed_rpm": 2800.0,
+  "motor_time_constant_s": 1.5,
+  "minimum_pwm": 50.0,
+  "control_period_s": 3.0,
+  "tach_window_s": 3.0,
+  "pulses_per_revolution": 1.0,
+  "pid_gains": {
+    "kp": 0.08,
+    "ki": 0.02,
+    "kd": 0.005
+  },
+  "temperature_steps": [
+    {
+      "time_s": 0.0,
+      "temperature_c": 22.0,
+      "target_rpm": 500
+    },
+    {
+      "time_s": 30.0,
+      "temperature_c": 26.0,
+      "target_rpm": 800
+    },
+    {
+      "time_s": 60.0,
+      "temperature_c": 31.0,
+      "target_rpm": 1300
+    },
+    {
+      "time_s": 90.0,
+      "temperature_c": 34.0,
+      "target_rpm": 1600
+    }
+  ],
+  "limitations": [
+    "motor parameters are illustrative assumptions, not measured fan data",
+    "tach feedback is quantized by the 3 s measurement window",
+    "the model does not simulate electrical transients or fan aerodynamics"
+  ]
+}

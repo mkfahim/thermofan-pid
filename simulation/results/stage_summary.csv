@@ -1,0 +1,5 @@
+stage_start_s,stage_end_s,temperature_c,target_rpm,mean_last_3_samples_rpm,steady_state_error_rpm,pwm_at_stage_end
+0.0,30.0,22.0,500,0.0,500.0,0.0
+30.0,60.0,26.0,800,826.7,-26.7,68.3
+60.0,90.0,31.0,1300,1326.7,-26.7,114.3
+90.0,120.0,34.0,1600,1620.0,-20.0,143.5

@@ -1,0 +1,33 @@
+name: Arduino CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  control-logic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile control-logic tests
+        run: g++ -std=c++11 -Wall -Wextra -Werror tests/control_logic_test.cpp -o control_logic_test
+      - name: Run control-logic tests
+        run: ./control_logic_test
+
+  compile-uno:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2.1.0
+        with:
+          version: 1.1.1
+      - name: Install Arduino core and libraries
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib update-index
+          arduino-cli lib install "DHT sensor library@1.4.7"
+          arduino-cli lib install "Adafruit Unified Sensor@1.1.15"
+          arduino-cli lib install "LiquidCrystal I2C@1.1.2"
+      - name: Compile for Arduino Uno
+        run: arduino-cli compile --fqbn arduino:avr:uno .

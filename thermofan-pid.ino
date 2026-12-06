@@ -15,6 +15,7 @@
 #include <DHT.h>
 #include <LiquidCrystal_I2C.h>
 #include <Wire.h>
+#include "control_logic.h"
 
 // ============================================================================
 // Configuration
@@ -70,22 +71,6 @@ constexpr float kIntegralLimit = 100.0f;
 constexpr float kRpmLogEpsilon = 1.0f;  // Min RPM change that triggers a log line.
 
 }  // namespace cfg
-
-// ============================================================================
-// Temperature -> target RPM curve (ordered hottest first)
-// ============================================================================
-struct TempStep {
-  float    minTempC;
-  uint16_t targetRpm;
-};
-
-constexpr TempStep kTempCurve[] = {
-    {33.0f, 1600},
-    {30.0f, 1300},
-    {28.0f, 1000},
-    {25.0f, 800},
-    {20.0f, 500},
-};
 
 // ============================================================================
 // Types
@@ -242,27 +227,6 @@ uint32_t lastDisplayMs    = 0;
 }  // namespace
 
 // ============================================================================
-// Pure helpers
-// ============================================================================
-static uint16_t targetRpmForTemperature(float tempC) {
-  for (const TempStep& step : kTempCurve) {
-    if (tempC >= step.minTempC) return step.targetRpm;
-  }
-  return 0;  // Cooler than the lowest step: fan off.
-}
-
-static uint16_t stepManualTargetUp(uint16_t rpm) {
-  const uint16_t next = rpm + cfg::kManualStepRpm;
-  return (next > cfg::kManualNormalMaxRpm) ? cfg::kManualBoostRpm : next;
-}
-
-static uint16_t stepManualTargetDown(uint16_t rpm) {
-  if (rpm >= cfg::kManualBoostRpm) return cfg::kManualNormalMaxRpm;
-  const uint16_t floorRpm = cfg::kManualMinRpm + cfg::kManualStepRpm;
-  return (rpm > floorRpm) ? (rpm - cfg::kManualStepRpm) : cfg::kManualMinRpm;
-}
-
-// ============================================================================
 // State transitions
 // ============================================================================
 static void resetControlState() {
@@ -321,16 +285,20 @@ static void sampleTemperature(uint32_t now) {
 static void updateTargetRpm(uint32_t now, bool upPressed, bool downPressed) {
   if (fan.mode == Mode::kAuto) {
     sampleTemperature(now);
-    fan.targetRpm = targetRpmForTemperature(fan.tempC);
+    fan.targetRpm = control_logic::targetRpmForTemperature(fan.tempC);
     return;
   }
 
   if (upPressed) {
-    fan.targetRpm = stepManualTargetUp(fan.targetRpm);
+    fan.targetRpm = control_logic::stepManualTargetUp(
+        fan.targetRpm, cfg::kManualStepRpm, cfg::kManualNormalMaxRpm,
+        cfg::kManualBoostRpm);
     fan.logPending = true;
   }
   if (downPressed) {
-    fan.targetRpm = stepManualTargetDown(fan.targetRpm);
+    fan.targetRpm = control_logic::stepManualTargetDown(
+        fan.targetRpm, cfg::kManualMinRpm, cfg::kManualStepRpm,
+        cfg::kManualNormalMaxRpm, cfg::kManualBoostRpm);
     fan.logPending = true;
   }
 }

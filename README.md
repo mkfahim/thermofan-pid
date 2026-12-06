@@ -111,6 +111,18 @@ the Arduino's internal pull-up resistors.
 | Motor driver IN2 | D11 | Direction control |
 | LCD SDA / SCL | Board I2C pins | A4/A5 on Uno; check the board pinout for Nano variants |
 
+### Wiring diagram
+
+The physical wiring layout below matches the sketch configuration. Connect
+Arduino and driver grounds together, and power the fan from a suitable motor
+supply rather than an Arduino GPIO pin.
+
+<p align="center">
+  <img src="docs/wiring-schematic.svg" alt="Physical wiring layout connecting the Arduino, breadboard buttons, DHT11, I2C LCD, motor driver, and tachometer fan" width="1000">
+  <br>
+  <sub><b>Figure 2.</b> <i>Physical component layout and Arduino pin connections.</i></sub>
+</p>
+
 The LCD is configured as a 16×2 display at I2C address `0x27`. LCD backpacks
 can use a different address, so confirm the address for the hardware in use.
 

@@ -223,6 +223,20 @@ including meaningful measured-speed changes.
 Library forks can differ in API and LCD initialization behavior; install
 versions compatible with the sketch and verify the I2C address.
 
+### Automated checks
+
+GitHub Actions runs on pushes and pull requests. It compiles the control-logic
+tests with the host C++ compiler, runs them, and compiles the sketch for an
+Arduino Uno. The host tests cover AUTO temperature thresholds and MANUAL target
+steps; they do not simulate sensors, motor behavior, or PID performance.
+
+Run the host tests locally with:
+
+```sh
+g++ -std=c++11 -Wall -Wextra -Werror tests/control_logic_test.cpp -o control_logic_test
+./control_logic_test
+```
+
 ### Upload procedure
 
 1. Open `thermofan-pid.ino` in the Arduino IDE.
